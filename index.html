@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Case Variation Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4dabf7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #f03e3e;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: #adb5bd;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #4dabf7;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #e9ecef;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #adb5bd;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .input-section {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .output-section {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e9ecef;
+            font-weight: 500;
+        }
+        
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #4dabf7;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(to right, #4dabf7, #3b5bdb);
+            color: white;
+        }
+        
+        .generate-btn:hover {
+            background: linear-gradient(to right, #339af0, #364fc7);
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid #495057;
+        }
+        
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .output-header h2 {
+            color: #e9ecef;
+        }
+        
+        .copy-all-btn {
+            background: #20c997;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .copy-all-btn:hover {
+            background: #12b886;
+        }
+        
+        .variations-container {
+            flex: 1;
+            overflow-y: auto;
+            max-height: 500px;
+            padding-right: 10px;
+        }
+        
+        .variations-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .variations-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .variations-container::-webkit-scrollbar-thumb {
+            background: #4dabf7;
+            border-radius: 10px;
+        }
+        
+        .email-item {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #4dabf7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        
+        .email-item:hover {
+            transform: translateX(5px);
+            background: rgba(21, 32, 56, 0.9);
+        }
+        
+        .email-text {
+            font-family: monospace;
+            font-size: 16px;
+            color: #e9ecef;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #4dabf7;
+            color: white;
+        }
+        
+        .counter {
+            margin-top: 20px;
+            color: #adb5bd;
+            font-size: 14px;
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #adb5bd;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #20c997;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #adb5bd;
+        }
+        
+        .loading i {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #4dabf7;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-envelope"></i>
+                <span>GmailGenerator</span>
+            </div>
+            <div class="social-links">
+                <a href="#" title="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+        </header>
+        
+        <h1>Create Different Case Variations from One Email</h1>
+        <p class="subtitle">Generate multiple case variations of any Gmail address for testing or other purposes</p>
+        
+        <div class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="text" id="email" value="example@gmail.com" placeholder="Enter your Gmail address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="variations">Number of Variations (1-500)</label>
+                    <input type="number" id="variations" min="1" max="500" value="100">
+                </div>
+                
+                <div class="buttons">
+                    <button class="generate-btn" id="generateBtn">
+                        <i class="fas fa-bolt"></i> Generate
+                    </button>
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+            
+            <div class="output-section">
+                <div class="output-header">
+                    <h2>Generated Email Variations</h2>
+                    <button class="copy-all-btn" id="copyAllBtn">
+                        <i class="fas fa-copy"></i> Copy All
+                    </button>
+                </div>
+                
+                <div class="variations-container" id="variationsContainer">
+                    <div class="loading" id="loadingIndicator">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Your email variations will appear here after generation</p>
+                    </div>
+                    <!-- Email variations will be inserted here by JavaScript -->
+                </div>
+                
+                <div class="counter">
+                    <span id="counterText">0 variations generated</span>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Gmail Case Variation Generator &copy; 2023 | Created by Arokon</p>
+            <p>This tool is for legitimate testing purposes only.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Copied to clipboard!</span>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailInput = document.getElementById('email');
+            const variationsInput = document.getElementById('variations');
+            const generateBtn = document.getElementById('generateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const variationsContainer = document.getElementById('variationsContainer');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const counterText = document.getElementById('counterText');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            // Function to generate case variations
+            function generateCaseVariations(email, count) {
+                // Extract the local part (before @) and domain
+                const [localPart, domain] = email.split('@');
+                if (!localPart || !domain) return [];
+                
+                const variations = [];
+                
+                // Generate different case variations
+                // For simplicity, we'll create a mix of uppercase, lowercase, and mixed case
+                const baseVariations = [
+                    localPart.toLowerCase() + '@' + domain.toLowerCase(),
+                    localPart.toUpperCase() + '@' + domain.toLowerCase(),
+                    localPart.charAt(0).toUpperCase() + localPart.slice(1).toLowerCase() + '@' + domain.toLowerCase(),
+                ];
+                
+                // Add the base variations
+                variations.push(...baseVariations);
+                
+                // Generate more variations by changing case of different characters
+                for (let i = 0; i < Math.min(count - baseVariations.length, 100); i++) {
+                    let variedLocalPart = '';
+                    
+                    // Randomly change case of characters in the local part
+                    for (let j = 0; j < localPart.length; j++) {
+                        if (Math.random() > 0.5) {
+                            variedLocalPart += localPart[j].toUpperCase();
+                        } else {
+                            variedLocalPart += localPart[j].toLowerCase();
+                        }
+                    }
+                    
+                    const newVariation = variedLocalPart + '@' + domain.toLowerCase();
+                    
+                    // Avoid duplicates
+                    if (!variations.includes(newVariation)) {
+                        variations.push(newVariation);
+                    }
+                }
+                
+                // If we still need more variations, add numbered versions
+                let num = 1;
+                while (variations.length < count && num <= 500) {
+                    const numberedVariation = localPart.toLowerCase() + num + '@' + domain.toLowerCase();
+                    if (!variations.includes(numberedVariation)) {
+                        variations.push(numberedVariation);
+                    }
+                    num++;
+                }
+                
+                return variations.slice(0, count);
+            }
+            
+            // Function to display email variations
+            function displayVariations(variations) {
+                variationsContainer.innerHTML = '';
+                
+                if (variations.length === 0) {
+                    variationsContainer.innerHTML = `
+                        <div class="loading">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>No variations generated. Please check your email address.</p>
+                        </div>
+                    `;
+                    counterText.textContent = '0 variations generated';
+                    return;
+                }
+                
+                variations.forEach((variation, index) => {
+                    const emailItem = document.createElement('div');
+                    emailItem.className = 'email-item';
+                    emailItem.innerHTML = `
+                        <span class="email-text">${variation}</span>
+                        <button class="copy-btn" data-email="${variation}">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    `;
+                    variationsContainer.appendChild(emailItem);
+                });
+                
+                // Add event listeners to copy buttons
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const email = this.getAttribute('data-email');
+                        copyToClipboard(email);
+                        showNotification(`Copied: ${email}`);
+                    });
+                });
+                
+                counterText.textContent = `${variations.length} variations generated`;
+            }
+            
+            // Function to copy text to clipboard
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            
+            // Function to show notification
+            function showNotification(message) {
+                notificationText.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Generate button click event
+            generateBtn.addEventListener('click', function() {
+                const email = emailInput.value.trim();
+                let count = parseInt(variationsInput.value);
+                
+                // Validate inputs
+                if (!email) {
+                    showNotification('Please enter an email address');
+                    return;
+                }
+                
+                if (!email.includes('@')) {
+                    showNotification('Please enter a valid email address');
+                    return;
+                }
+                
+                if (isNaN(count) || count < 1) {
+                    count = 1;
+                    variationsInput.value = 1;
+                } else if (count > 500) {
+                    count = 500;
+                    variationsInput.value = 500;
+                }
+                
+                // Show loading
+                loadingIndicator.style.display = 'block';
+                variationsContainer.innerHTML = '';
+                variationsContainer.appendChild(loadingIndicator);
+                
+                // Simulate processing delay
+                setTimeout(() => {
+                    const variations = generateCaseVariations(email, count);
+                    displayVariations(variations);
+                }, 500);
+            });
+            
+            // Reset button click event
+            resetBtn.addEventListener('click', function() {
+                emailInput.value = 'example@gmail.com';
+                variationsInput.value = '100';
+                variationsContainer.innerHTML = '';
+                variationsContainer.appendChild(loadingIndicator);
+                loadingIndicator.style.display = 'block';
+                counterText.textContent = '0 variations generated';
+            });
+            
+            // Copy All button click event
+            copyAllBtn.addEventListener('click', function() {
+                const emailItems = document.querySelectorAll('.email-text');
+                if (emailItems.length === 0) {
+                    showNotification('No variations to copy. Generate some first.');
+                    return;
+                }
+                
+                let allEmails = '';
+                emailItems.forEach(item => {
+                    allEmails += item.textContent + '\n';
+                });
+                
+                copyToClipboard(allEmails.trim());
+                showNotification(`Copied ${emailItems.length} email variations to clipboard!`);
+            });
+            
+            // Initialize with some example variations
+            setTimeout(() => {
+                const exampleVariations = generateCaseVariations('example@gmail.com', 5);
+                displayVariations(exampleVariations);
+            }, 800);
+        });
+    </script>
+</body>
+</html>
